@@ -32,7 +32,7 @@ requests was green.
 
 What ships is decided by exclusion, not by a list. The plugin installs the whole repository, and the
 set of shipped paths grows - action.yml did not exist when this check was written - while the set of
-paths only this repository reads (its CI, its own Makefile, its out-of-scope notes) is small and
+paths only this repository reads (its CI, its own Makefile, its out-of-scope notes, its studies) is small and
 stable. A list of shipped paths would go silently out of date the day a new one appeared, which is
 the failure this check exists to catch; a list of repository-only paths that is out of date asks for
 one bump too many, loudly. `example/` ships: the skill tells the agent to read it.
@@ -56,6 +56,7 @@ import sys
 REPO_ONLY = (
     ".github/",
     ".out-of-scope/",
+    "studies/",            # how a rule was tested; the rule itself is in SKILL.md
     ".gitignore",
     "renovate.json",
     "Makefile",            # this repository's gate; the consumer's is templates/Makefile, which ships
