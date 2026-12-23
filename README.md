@@ -26,11 +26,12 @@ not.
 |---|---|
 | [SKILL.md](SKILL.md) | the skill: how an agent bootstraps or extends this documentation for a repository |
 | [SPEC.md](SPEC.md) | the format contract — layers, frontmatter, anchors, `spec_version: 1` |
-| [templates/](templates/) | one template per document type, two CI workflows and the Makefile a project copies |
+| [templates/](templates/) | one template per document type, the analysis sheet a feature goes through before its backlog items, two CI workflows and the Makefile a project copies |
 | [scripts/](scripts/) | the checks: link graph, coverage map, backlog index, code anchors, BDD count |
 | [action.yml](action.yml), [check.mk](check.mk) | the checks as a GitHub Action and a make include, run at the version a project pins |
 | [example/](example/) | a complete worked instance — a small library lending system, code and docs |
 | [WORKFLOW.md](WORKFLOW.md) | the docs-first process the format grew out of; optional |
+| [studies/](studies/) | how a rule of the skill was tested, and what the test does not show |
 | [.out-of-scope/](.out-of-scope/) | what this repository was asked for and declined, with the reasons |
 
 ## Install
