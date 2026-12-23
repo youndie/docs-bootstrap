@@ -221,7 +221,43 @@ that no restart survives, a config key nothing reads — write these down. They 
 the file at two in the morning. Do not quietly delete one when it is supposedly fixed; delete it
 after verifying the fix.
 
-### 7. Backlog
+### 7. Analysis, then the backlog
+
+**Before the items of a feature are written, fill [templates/analysis.md](templates/analysis.md) for
+it.** Skip this for documentation of code that already works and for a fix inside one component; do it
+for every feature that is about to be built. Research says why the system is built this way, scenarios
+say what success looks like, and neither asks what is missing. Three tables and a short list of
+questions do:
+
+* **Owner** — every control, rule, route and field against the item whose acceptance fails without
+  it. A thing that is drawn, or named in a rule, and owned by no item is not going to be built.
+* **Shared facts** — every price, name, date and count shown in two places against the one rule that
+  computes it.
+* **Life cycle** — every entity and everything with a date: who moves it, how a move is undone, what
+  happens when its time passes.
+* **Questions** to every command and page: refused, unreachable, not signed in, pressed twice, opened
+  by its address.
+
+An open cell ends as a decision, an item, or a line saying what the user sees instead. The file is a
+branch artefact and is deleted before the branch merges, so what it settled is moved out first, into
+the research and into the items' own acceptance criteria. **An item carries its acceptance itself.**
+An item that says "the scenarios of feature X pass", where X is a draft in a pull request that has
+not merged, has no acceptance that anybody working from `main` can read.
+
+Tested blind on the starting documents of two finished projects - on the first in an earlier version -
+one pass with the sheet found on average 38 % and 58 % of the gaps that later became items, against
+26 % and 48 % for a review of the same documents without it.
+
+One feature at a time, just before its work starts. An analysis of everything at once is out of date
+before the second feature begins.
+
+**The last item of every feature is a walk**: the running application, not the tests, through the
+feature as each kind of user, pressing every control, opening every page by its address, with one
+command refused and one made while the server is down. What it finds becomes items. The next feature
+starts after the walk, because the next feature copies the mistakes of this one. The analysis does
+not replace the walk: in the same test a third to a half of the gaps were found by nobody. Splitting a
+feature by layer - server, then client - is fine as long as this item exists; without it, what
+connects the layers is nobody's.
 
 Research without "what to do next" is an essay, not a working document. Size the backlog to the
 project:
@@ -382,5 +418,7 @@ quirk you just discovered.
   no client surface".
 - **Do not invent a layer that is not there.** No client, no `screens/`; one service, and
   `services/` may be a single file or a section of the README.
+- **Do not accept a control by its picture.** Matching the design says that it is drawn; the item says
+  what pressing it does.
 - **Do not write a number you have not seen.** Measured figures name what was measured and how;
   everything else is a hypothesis and says so.

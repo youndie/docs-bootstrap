@@ -20,6 +20,9 @@ than generalities: which file, which behaviour, what the user sees.
 - What this item deliberately does **not** cover.
 
 - AC: an observable result. "The owner does A and sees B", not "A is implemented".
+- AC, for a command: what the user sees when it is refused and when the server does not answer.
+- AC, for the last item of a feature: the walk through it on the running application, as each kind of
+  user, and the items it opened.
 - Anchors: paths to the files this will touch (`repo/path/File.ext`).
 
 <!--

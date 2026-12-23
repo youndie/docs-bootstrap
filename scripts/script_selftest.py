@@ -521,8 +521,9 @@ def main():
         os.remove(os.path.join(repo, "templates", "new.yaml"))
         write(repo, "README.md", "y\n")
         write(repo, ".github/workflows/check.yaml", "on: push\n")
+        write(repo, "studies/2026-01-01-x.md", "z\n")
         code, out = run("plugin_check.py", against, repo)
-        expect("plugin_check --against: README and CI only", code, 0, out)
+        expect("plugin_check --against: README, CI and a study only", code, 0, out)
 
         # A ref that cannot be read is a failure, not a pass: the question was not answered.
         code, out = run("plugin_check.py", ["--root", repo, "--against", "no-such-ref"], repo)

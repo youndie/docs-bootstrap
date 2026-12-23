@@ -37,6 +37,11 @@ The architect opens `feature/<kebab-name>` and adds or changes the feature docum
 BDD scenarios, which are the future acceptance criteria, and the flow section with the auth tier of
 every cross-service call), the screen and endpoint documents, and any deltas in service documents.
 
+Before the pull request is ready for review, the feature goes through
+[templates/analysis.md](templates/analysis.md): who owns each control and rule, which facts are shown
+in two places, how each entity ends. The filled sheet is deleted before the merge; what it settled is
+in the documents and in the backlog items by then.
+
 The body of the pull request is the **hub of the feature**: a checklist of all the service pull
 requests, still empty, and the status of each phase. Reviewing this pull request *is* the
 architecture review. Arguments about the contract happen here, before the code.
@@ -88,6 +93,10 @@ Acceptance is **running the feature document's BDD scenarios as a checklist**, i
 docs pull request: copy the scenarios in and tick them off. This is not a ritual. Where there are
 no automated tests on the pull request, those scenarios are the only systematic list of checks that
 exists.
+
+The scenarios cover what somebody thought of. After them, walk the feature on the running application
+as each kind of user: press every control, open every page by its address. What the walk finds is a
+new backlog item, and a new scenario where the behaviour is worth keeping.
 
 Where behaviour diverges from the document, either fix the code or commit the difference to the
 docs pull request. Which one is the architect's call at review.
